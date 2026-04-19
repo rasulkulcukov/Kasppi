@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Document Mockup</title>
+    <style>
+        :root {
+            --primary-blue: #0057ff;
+            --bg-gray: #f8f9fa;
+            --text-gray: #8e8e93;
+            --border-color: #e5e5ea;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: #000;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 450px;
+            background-color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .header {
+            padding: 40px 20px 10px;
+            display: flex;
+            align-items: center;
+        }
+        .back-arrow { font-size: 24px; margin-right: 20px; cursor: pointer; }
+
+        .tabs-container {
+            display: flex;
+            background: #f0f0f2;
+            margin: 10px 20px;
+            padding: 4px;
+            border-radius: 10px;
+        }
+        .tab {
+            flex: 1;
+            padding: 8px;
+            text-align: center;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.2s;
+            color: #000;
+        }
+        .tab.active {
+            background: #fff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            font-weight: 500;
+        }
+
+        .content {
+            flex: 1;
+            padding: 0 25px;
+            overflow-y: auto;
+        }
+        .hidden { display: none !important; }
+
+        /* Контейнер фото теперь кликабельный */
+        .doc-image-container {
+            width: 100%;
+            margin-top: 20px;
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            background-color: #f0f0f2;
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        .doc-image-container img {
+            width: 100%;
+            display: block;
+            object-fit: contain;
+        }
+        .upload-hint {
+            position: absolute;
+            font-size: 12px;
+            color: var(--text-gray);
+            text-align: center;
+            pointer-events: none;
+        }
+
+        .details-list { margin-top: 20px; }
+        .detail-item {
+            margin-bottom: 20px;
+            border-bottom: 0.5px solid #f0f0f0;
+            padding-bottom: 10px;
+        }
+        .detail-label {
+            color: var(--text-gray);
+            font-size: 12px;
+            margin-bottom: 4px;
+        }
+        .detail-value-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .detail-value {
+            font-size: 16px;
+            color: #000;
+        }
+        .copy-icon {
+            cursor: pointer;
+            opacity: 0.6;
+        }
+
+        .footer-buttons {
+            padding: 20px;
+            padding-bottom: 30px;
+            background: #fff;
+        }
+
+        .btn {
+            width: 100%;
+            height: 56px;
+            border-radius: 14px;
+            font-size: 17px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            margin-bottom: 12px;
+            border: none;
+            transition: opacity 0.2s;
+        }
+
+        .btn:active { opacity: 0.8; }
+
+        .btn-blue {
+            background-color: var(--primary-blue);
+            color: #fff;
+        }
+
+        .btn-outline {
+            background-color: #fff;
+            color: var(--primary-blue);
+            border: 1px solid var(--border-color);
+        }
+
+        .icon {
+            width: 24px;
+            height: 24px;
+            margin-right: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <div class="header">
+        <span class="back-arrow">←</span>
+        <span style="font-weight: 500; font-size: 18px;">Удостоверение личности</span>
+    </div>
+
+    <div class="tabs-container">
+        <div id="tab-btn-doc" class="tab active" onclick="switchTab('doc')">Документ</div>
+        <div id="tab-btn-req" class="tab" onclick="switchTab('req')">Реквизиты</div>
+    </div>
+
+    <div id="tab-doc" class="content">
+        <div class="doc-image-container" onclick="document.getElementById('fileInput').click()">
+<img src="https://i.ibb.co.com/0Rdw6Tfx/IMG-20260419-174817.jpg" alt="IMG 20260419 17481 border="0">
+            <input type="file" id="fileInput" hidden accept="image/*" onchange="loadFile(event)">
+        </div>
+    </div>
+
+    <div id="tab-req" class="content hidden">
+        <div class="details-list">
+            <div class="detail-item">
+                <div class="detail-label">ФИО</div>
+                <div class="detail-value-container">
+                    <div class="detail-value"><span>Куприев Даниэль Николаевич</span></div>
+                    <svg class="copy-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8e8e93" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                </div>
+            </div>
+            <div class="detail-item">
+                <div class="detail-label">ИИН</div>
+                <div class="detail-value-container">
+                    <div class="detail-value"><span>051226553933</span></div>
+                    <svg class="copy-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8e8e93" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                </div>
+            </div>
+            <div class="detail-item">
+                <div class="detail-label">Дата рождения</div>
+                <div class="detail-value-container">
+                    <div class="detail-value"><span>26.12.2005</span></div>
+                    <svg class="copy-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8e8e93" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                </div>
+            </div>
+            <div class="detail-item">
+                <div class="detail-label">Номер документа</div>
+                <div class="detail-value-container">
+                    <div class="detail-value"><span>061810441</span></div>
+                    <svg class="copy-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8e8e93" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                </div>
+            </div>
+            <div class="detail-item">
+                <div class="detail-label">Дата выдачи</div>
+                <div class="detail-value-container">
+                    <div class="detail-value"><span>14.01.2026</span></div>
+                    <svg class="copy-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8e8e93" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                </div>
+            </div>
+            <div class="detail-item">
+                <div class="detail-label">Срок действия</div>
+                <div class="detail-value-container">
+                    <div class="detail-value"><span>13.01.2036</span></div>
+                    <svg class="copy-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8e8e93" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-buttons">
+        <button id="main-action-btn" class="btn btn-blue">
+            <span class="icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 4H10V10H4V4ZM6 6V8H8V6H6ZM4 14H10V20H4V14ZM6 16V18H8V16H6ZM14 4H20V10H14V4ZM16 6V8H18V6H16ZM14 14H16V16H14V14ZM18 18H20V20H18V18ZM18 14H20V16H18V14ZM14 18H16V20H14V18ZM16 16H18V18H16V16Z" fill="white"/>
+                </svg>
+            </span>
+            <span>Предъявить документ</span>
+        </button>
+
+        <button id="secondary-btn" class="btn btn-outline">
+            <span class="icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 15V3M12 3L8 7M12 3L16 7M20 11V17C20 18.6569 18.6569 20 17 20H7C5.34315 20 4 18.6569 4 17V11" stroke="#0057ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </span>
+            <span id="secondary-btn-text">Отправить документ</span>
+        </button>
+    </div>
+</div>
+
+<script>
+    // Функция для загрузки фото
+    var loadFile = function(event) {
+        var output = document.getElementById('docImage');
+        output.src = URL.createObjectURL(event.target.files[0]);
+        output.onload = function() {
+            URL.revokeObjectURL(output.src); // свободная память
+        }
+    };
+
+    function switchTab(type) {
+        const docTab = document.getElementById('tab-doc');
+        const reqTab = document.getElementById('tab-req');
+        const btnDoc = document.getElementById('tab-btn-doc');
+        const btnReq = document.getElementById('tab-btn-req');
+        const actionBtn = document.getElementById('main-action-btn');
+        const secondaryBtnText = document.getElementById('secondary-btn-text');
+
+        if (type === 'doc') {
+            docTab.classList.remove('hidden');
+            reqTab.classList.add('hidden');
+            btnDoc.classList.add('active');
+            btnReq.classList.remove('active');
+            actionBtn.classList.remove('hidden'); 
+            secondaryBtnText.innerText = "Отправить документ";
+        } else {
+            docTab.classList.add('hidden');
+            reqTab.classList.remove('hidden');
+            btnReq.classList.add('active');
+            btnDoc.classList.remove('active');
+            actionBtn.classList.add('hidden'); 
+            secondaryBtnText.innerText = "Отправить реквизиты";
+        }
+    }
+</script>
+
+</body>
+</html>
